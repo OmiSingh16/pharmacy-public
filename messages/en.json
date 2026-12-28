@@ -1,0 +1,95 @@
+{
+  "common": {
+    "appName": "Pharmacy",
+    "loading": "Loading…",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "directions": "Directions",
+    "home": "Home",
+    "about": "About",
+    "licence": "Licence",
+    "pharmacist": "Pharmacist",
+    "medicines": "Medicines",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "language": "Language",
+    "english": "English",
+    "hindi": "हिंदी",
+    "hours": "Opening hours",
+    "more": "More"
+  },
+  "home": {
+    "openNow": "Open now",
+    "closed": "Closed",
+    "closesAt": "Closes {time}",
+    "opensAt": "Opens {time}",
+    "callNow": "Call now",
+    "getDirections": "Get directions",
+    "checkAvailability": "Check medicine availability",
+    "searchMedicines": "Search medicines…",
+    "lastUpdated": "Last updated: {date}",
+    "quickFacts": "Quick facts",
+    "licence": "Licence",
+    "pharmacist": "Pharmacist",
+    "hours": "Opening hours",
+    "about": "About",
+    "readMore": "Read more",
+    "visitUs": "Visit us"
+  },
+  "medicines": {
+  "title": "Medicine availability",
+  "notice": "Stock changes during the day. Please call to confirm before visiting.",
+  "lastUpdated": "Last updated: {date}",
+  "searchPlaceholder": "Search by brand or generic name…",
+  "availableOnly": "Available only",
+  "chips": {
+    "all": "All",
+    "available": "Available",
+    "limited": "Limited",
+    "notAvailable": "Out of stock"
+  },
+  "status": {
+    "available": "Available",
+    "limited": "Limited stock",
+    "not_available": "Not available"
+  },
+  "noResult": "We couldn't find \"{query}\". It may still be in the store. Call us to check.",
+  "staleNotice": "This list may be out of date.",
+  "empty": "Availability list coming soon",
+  "call": "Call"
+},
+  "licence": {
+    "title": "Licence information",
+    "empty": "No licence information available."
+  },
+  "pharmacist": {
+    "title": "Registered pharmacist",
+    "empty": "No pharmacist information available."
+  },
+  "about": {
+    "title": "About pharmacy",
+    "empty": "About information coming soon."
+  },
+  "contact": {
+    "title": "Contact and location",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "copy": "Copy",
+    "copied": "Copied",
+    "getDirections": "Get directions"
+  },
+  "privacy": {
+    "title": "Privacy policy"
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "infoLastUpdated": "Information last updated: {date}"
+  },
+  "pagination": {
+  "prev": "Prev",
+  "next": "Next"
+}
+}

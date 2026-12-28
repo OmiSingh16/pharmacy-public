@@ -1,0 +1,95 @@
+{
+  "common": {
+    "appName": "फ़ार्मेसी",
+    "loading": "लोड हो रहा है…",
+    "call": "कॉल करें",
+    "whatsapp": "व्हाट्सएप",
+    "directions": "रास्ता देखें",
+    "home": "होम",
+    "about": "परिचय",
+    "licence": "लाइसेंस",
+    "pharmacist": "फ़ार्मासिस्ट",
+    "medicines": "दवाएँ",
+    "contact": "संपर्क",
+    "privacy": "गोपनीयता",
+    "language": "भाषा",
+    "english": "English",
+    "hindi": "हिंदी",
+    "hours": "खुलने का समय",
+    "more": "और"
+  },
+  "home": {
+    "openNow": "अभी खुला है",
+    "closed": "बंद है",
+    "closesAt": "{time} बजे बंद होगा",
+    "opensAt": "{time} बजे खुलेगा",
+    "callNow": "अभी कॉल करें",
+    "getDirections": "रास्ता देखें",
+    "checkAvailability": "दवा की उपलब्धता देखें",
+    "searchMedicines": "दवा खोजें…",
+    "lastUpdated": "पिछला अपडेट: {date}",
+    "quickFacts": "मुख्य जानकारी",
+    "licence": "लाइसेंस",
+    "pharmacist": "फ़ार्मासिस्ट",
+    "hours": "खुलने का समय",
+    "about": "परिचय",
+    "readMore": "और पढ़ें",
+    "visitUs": "हमसे मिलें"
+  },
+  "medicines": {
+  "title": "दवा की उपलब्धता",
+  "notice": "दिन के दौरान स्टॉक बदल सकता है। आने से पहले फ़ोन करके पुष्टि करें।",
+  "lastUpdated": "पिछला अपडेट: {date}",
+  "searchPlaceholder": "ब्रांड या जेनेरिक नाम से खोजें…",
+  "availableOnly": "केवल उपलब्ध",
+  "chips": {
+    "all": "सभी",
+    "available": "उपलब्ध",
+    "limited": "सीमित",
+    "notAvailable": "स्टॉक खत्म"
+  },
+  "status": {
+    "available": "उपलब्ध",
+    "limited": "सीमित स्टॉक",
+    "not_available": "उपलब्ध नहीं"
+  },
+  "noResult": "हमें \"{query}\" नहीं मिला। यह स्टोर में हो सकता है। जाँच के लिए कॉल करें।",
+  "staleNotice": "यह सूची पुरानी हो सकती है।",
+  "empty": "उपलब्धता सूची जल्द आ रही है",
+  "call": "कॉल करें"
+},
+  "licence": {
+    "title": "लाइसेंस जानकारी",
+    "empty": "कोई लाइसेंस जानकारी उपलब्ध नहीं।"
+  },
+  "pharmacist": {
+    "title": "पंजीकृत फ़ार्मासिस्ट",
+    "empty": "कोई फ़ार्मासिस्ट जानकारी उपलब्ध नहीं।"
+  },
+  "about": {
+    "title": "फ़ार्मेसी के बारे में",
+    "empty": "परिचय जल्द आ रहा है।"
+  },
+  "contact": {
+    "title": "संपर्क और पता",
+    "phone": "फ़ोन",
+    "whatsapp": "व्हाट्सएप",
+    "email": "ईमेल",
+    "address": "पता",
+    "hours": "खुलने का समय",
+    "copy": "कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "getDirections": "रास्ता देखें"
+  },
+  "privacy": {
+    "title": "गोपनीयता नीति"
+  },
+  "footer": {
+    "rights": "सर्वाधिकार सुरक्षित",
+    "infoLastUpdated": "जानकारी का पिछला अपडेट: {date}"
+  },
+  "pagination": {
+  "prev": "पिछला",
+  "next": "अगला"
+}
+}
