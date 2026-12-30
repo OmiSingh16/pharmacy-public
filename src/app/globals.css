@@ -348,3 +348,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes shine {
+  to {
+    transform: translateX(65%);
+  }
+}

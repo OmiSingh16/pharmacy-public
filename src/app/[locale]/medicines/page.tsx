@@ -24,7 +24,6 @@ export default async function MedicinesPage() {
         {t("title")}
       </h1>
 
-      <p className="notice">{t("notice")}</p>
       <p className="text-[13px] text-text-muted mb-6">
         {t("lastUpdated", { date: lastUpdated })}
       </p>

@@ -34,44 +34,124 @@
     "hours": "Opening hours",
     "about": "About",
     "readMore": "Read more",
-    "visitUs": "Visit us"
+    "visitUs": "Visit us",
+    "medicine": "medicine",
+    "medicines": "medicines",
+    "aboutPoints": {
+      "source": "Licensed distributors only",
+      "check": "Expiry & batch verified",
+      "ready": "Confirmed before you visit"
+    },
+    "address": "Address"
   },
   "medicines": {
-  "title": "Medicine availability",
-  "notice": "Stock changes during the day. Please call to confirm before visiting.",
-  "lastUpdated": "Last updated: {date}",
-  "searchPlaceholder": "Search by brand or generic name…",
-  "availableOnly": "Available only",
-  "chips": {
-    "all": "All",
-    "available": "Available",
-    "limited": "Limited",
-    "notAvailable": "Out of stock"
+    "title": "Medicine availability",
+    "notice": "Stock changes during the day. Please call to confirm before visiting.",
+    "lastUpdated": "Last updated: {date}",
+    "searchPlaceholder": "Search by brand or generic name…",
+    "availableOnly": "Available only",
+    "chips": {
+      "all": "All",
+      "available": "Available",
+      "limited": "Limited",
+      "notAvailable": "Out of stock"
+    },
+    "status": {
+      "available": "Available",
+      "limited": "Limited stock",
+      "not_available": "Not available"
+    },
+    "noResult": "We couldn't find \"{query}\". It may still be in the store. Call us to check.",
+    "staleNotice": "This list may be out of date.",
+    "empty": "Availability list coming soon",
+    "call": "Call",
+    "catalogueSearch": "Catalogue search",
+    "findMedicine": "Find a medicine",
+    "findSubtitle": "Search by brand or generic name to check availability.",
+    "searchPlaceholderShort": "Search medicine name or brand…",
+    "searchButton": "Search",
+    "exploreCategories": "Explore categories",
+    "shopByCategory": "Shop by category",
+    "needSpecific": "Need a specific medicine?",
+    "cantFind": "Can't find what you need?",
+    "contactPharmacistDesc": "Contact our pharmacist to check availability and get assistance.",
+    "contactPharmacy": "Contact pharmacy",
+    "disclaimerStrong": "Availability notice",
+    "disclaimer": "Medicine availability and stock status may change without notice. Please contact the store to confirm before visiting. This is not a substitute for professional medical advice.",
+    "filterByCategory": "Filter by category"
   },
-  "status": {
-    "available": "Available",
-    "limited": "Limited stock",
-    "not_available": "Not available"
-  },
-  "noResult": "We couldn't find \"{query}\". It may still be in the store. Call us to check.",
-  "staleNotice": "This list may be out of date.",
-  "empty": "Availability list coming soon",
-  "call": "Call"
-},
   "licence": {
     "title": "Licence information",
-    "empty": "No licence information available."
+    "empty": "No licence information available.",
+    "eyebrow": "Store credentials",
+    "subtitle": "Store licensing details",
+    "subtitleLong": "Store licensing information displayed for transparency.",
+    "number": "Licence number",
+    "validUntil": "Valid until",
+    "renewalDue": "Renewal due",
+    "authority": "Issuing authority",
+    "holder": "Holder name"
   },
   "pharmacist": {
     "title": "Registered pharmacist",
-    "empty": "No pharmacist information available."
+    "empty": "No pharmacist information available.",
+    "eyebrow": "Meet our pharmacist",
+    "heading": "Professional care starts with the right guidance.",
+    "desc1": "Our pharmacist information is presented here to help visitors identify the professional responsible for pharmacy services.",
+    "desc2": "For medicine-related questions, visit the store and speak with the pharmacist.",
+    "idCard": "Pharmacy identity card",
+    "regNo": "Registration No",
+    "professionalId": "Professional identification",
+    "infoTitle": "Pharmacist information",
+    "infoQualification": "Qualification",
+    "infoRegistration": "Registration",
+    "infoNote": "Verify credentials with the relevant authority.",
+    "flipLabel": "Flip pharmacist identity card",
+    "flipHint": "Tap the card to flip it"
   },
   "about": {
     "title": "About pharmacy",
-    "empty": "About information coming soon."
+    "eyebrow": "About our pharmacy",
+    "title1": "Healthcare with",
+    "title2": "care & responsibility.",
+    "subtitle": "We aim to make everyday healthcare essentials more accessible through helpful service and responsible pharmacy practices.",
+    "empty": "About information coming soon.",
+    "features": {
+      "essentials": {
+        "title": "Healthcare Essentials",
+        "desc": "Explore a catalogue of medicines and everyday healthcare products with availability information."
+      },
+      "guidance": {
+        "title": "Pharmacist Guidance",
+        "desc": "Get appropriate assistance from the pharmacist regarding medicine information and safe use."
+      },
+      "community": {
+        "title": "Community Care",
+        "desc": "Serving the local community with a focus on responsible practices and customer convenience."
+      }
+    },
+    "process": {
+      "source": {
+        "title": "Sourced with care",
+        "desc": "Every batch from licensed distributors — no substitutes."
+      },
+      "check": {
+        "title": "Checked & verified",
+        "desc": "Expiry, batch number, quantity — all verified before shelving."
+      },
+      "ready": {
+        "title": "Ready for you",
+        "desc": "Shelf-ready, available, and confirmed on our website."
+      }
+    }
   },
   "contact": {
     "title": "Contact and location",
+    "eyebrow": "Get in touch",
+    "subtitleLong": "Have a question about medicine availability or want to visit our store? Find our contact details below.",
+    "storeInfo": "Store information",
+    "seeToday": "See today's schedule",
+    "callStore": "Call store",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
     "email": "Email",
@@ -89,7 +169,7 @@
     "infoLastUpdated": "Information last updated: {date}"
   },
   "pagination": {
-  "prev": "Prev",
-  "next": "Next"
-}
+    "prev": "Prev",
+    "next": "Next"
+  }
 }

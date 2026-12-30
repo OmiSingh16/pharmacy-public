@@ -11,14 +11,15 @@ import { Link } from "@/i18n/navigation";
 
 const PRIMARY = [
   { href: "/", key: "home", icon: Home },
-  { href: "/about", key: "about", icon: Info },
+  { href: "/licence", key: "licence", icon: FileBadge },
+  { href: "/pharmacist", key: "pharmacist", icon: UserRound },
   { href: "/medicines", key: "medicines", icon: Pill },
-  { href: "/contact", key: "contact", icon: Phone },
+  
 ] as const;
 
 const MORE = [
-  { href: "/licence", key: "licence", icon: FileBadge },
-  { href: "/pharmacist", key: "pharmacist", icon: UserRound },
+  { href: "/about", key: "about", icon: Info },
+  { href: "/contact", key: "contact", icon: Phone },
   { href: "/privacy", key: "privacy", icon: Info },
 ] as const;
 

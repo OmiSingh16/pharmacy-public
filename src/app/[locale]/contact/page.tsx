@@ -1,8 +1,7 @@
 import { getTranslations, getLocale } from "next-intl/server";
-import { Phone, MapPin, Mail, Clock, MessageCircle, Navigation } from "lucide-react";
+import { Phone, MapPin, Mail, Clock, Navigation } from "lucide-react";
 import { getPublishedPharmacy } from "@/lib/public-data";
-import { formatTime } from "@/lib/open-status";
-import { CardTilt } from "@/components/public/card-tilt";
+import { HoursList } from "@/components/public/hours-list";
 
 export default async function ContactPage() {
   const t = await getTranslations("contact");
@@ -14,130 +13,168 @@ export default async function ContactPage() {
 
   return (
     <div className="w-full px-[6%] py-12 md:py-20">
-      <div className="mb-12">
-        <div className="inline-block px-3 py-1 rounded-full bg-green-800/10 text-green-800 text-[12px] font-semibold uppercase tracking-wider mb-4">
-          {tCommon("contact")}
+      {/* Header */}
+      <div className="mb-10 max-w-[640px]">
+        <div className="inline-block px-3 py-1 rounded-full bg-green-800/10 text-green-800 text-[11px] font-bold uppercase tracking-[0.12em] mb-4">
+          {t("eyebrow")}
         </div>
-        <h1 className="text-[36px] md:text-[56px] font-bold text-text-primary tracking-tight leading-tight">
+        <h1 className="text-[36px] md:text-[56px] font-bold text-text-primary tracking-tight leading-[1.1] mb-4">
           {t("title")}
         </h1>
+        <p className="text-[15px] text-text-secondary leading-relaxed">
+          {t("subtitleLong")}
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Left: contact cards */}
-        <div className="space-y-4">
-          {pharmacy.phone && (
-            <a href={`tel:${pharmacy.phone}`} className="block group">
-              <CardTilt className="card !p-6 flex gap-4 items-center">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-lime-300 to-emerald flex items-center justify-center shrink-0 shadow-lg">
-                  <Phone size={24} className="text-green-900" />
+      {/* Dark glass section */}
+      <div
+        className="rounded-3xl p-6 md:p-10 relative overflow-hidden"
+        style={{
+          background: "linear-gradient(135deg, #09271d 0%, #104431 100%)",
+          color: "#fff",
+        }}
+      >
+        {/* Decorative glow */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at 75% 25%, rgba(15,138,95,0.25), transparent 45%), radial-gradient(ellipse at 20% 85%, rgba(217,241,117,0.08), transparent 45%)",
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Left: Store info */}
+          <div
+            className="rounded-2xl p-6 md:p-7 backdrop-blur-md"
+            style={{
+              background: "rgba(255,255,255,0.06)",
+              border: "1px solid rgba(255,255,255,0.12)",
+            }}
+          >
+            <h3 className="text-[20px] font-bold text-white mb-6">
+              {t("storeInfo")}
+            </h3>
+
+            {pharmacy.address_en && (
+              <div className="flex gap-4 mb-6">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: "rgba(217,241,117,0.13)", color: "#D9F175" }}
+                >
+                  <MapPin size={18} />
                 </div>
                 <div>
-                  <div className="text-[12px] text-text-muted uppercase tracking-wider font-semibold">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50 mb-1.5">
+                    {t("address")}
+                  </div>
+                  <div className="text-[14px] font-semibold text-white leading-relaxed">
+                    {pharmacy.address_en}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {pharmacy.phone && (
+              <div className="flex gap-4 mb-6">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: "rgba(217,241,117,0.13)", color: "#D9F175" }}
+                >
+                  <Phone size={18} />
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50 mb-1.5">
                     {t("phone")}
                   </div>
-                  <div className="text-[18px] font-bold text-text-primary group-hover:text-green-700 transition-colors">
+                  <a
+                    href={`tel:${pharmacy.phone}`}
+                    className="text-[14px] font-semibold text-white hover:text-lime-300 transition-colors"
+                  >
                     {pharmacy.phone}
-                  </div>
+                  </a>
                 </div>
-              </CardTilt>
-            </a>
-          )}
+              </div>
+            )}
 
-          {pharmacy.whatsapp && (
-            <a href={`https://wa.me/91${pharmacy.whatsapp}`} target="_blank" rel="noreferrer" className="block group">
-              <CardTilt className="card !p-6 flex gap-4 items-center">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald to-green-700 flex items-center justify-center shrink-0 shadow-lg">
-                  <MessageCircle size={24} className="text-white" />
+            {pharmacy.email && (
+              <div className="flex gap-4 mb-6">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: "rgba(217,241,117,0.13)", color: "#D9F175" }}
+                >
+                  <Mail size={18} />
                 </div>
                 <div>
-                  <div className="text-[12px] text-text-muted uppercase tracking-wider font-semibold">
-                    {t("whatsapp")}
-                  </div>
-                  <div className="text-[18px] font-bold text-text-primary group-hover:text-green-700 transition-colors">
-                    {pharmacy.whatsapp}
-                  </div>
-                </div>
-              </CardTilt>
-            </a>
-          )}
-
-          {pharmacy.email && (
-            <a href={`mailto:${pharmacy.email}`} className="block group">
-              <CardTilt className="card !p-6 flex gap-4 items-center">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shrink-0 shadow-lg">
-                  <Mail size={24} className="text-white" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[12px] text-text-muted uppercase tracking-wider font-semibold">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50 mb-1.5">
                     {t("email")}
                   </div>
-                  <div className="text-[16px] font-bold text-text-primary break-all group-hover:text-green-700 transition-colors">
+                  <a
+                    href={`mailto:${pharmacy.email}`}
+                    className="text-[14px] font-semibold text-white hover:text-lime-300 transition-colors break-all"
+                  >
                     {pharmacy.email}
-                  </div>
+                  </a>
                 </div>
-              </CardTilt>
-            </a>
-          )}
+              </div>
+            )}
 
-          {pharmacy.address_en && (
-            <CardTilt className="card !p-6 flex gap-4 items-start">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center shrink-0 shadow-lg">
-                <MapPin size={24} className="text-white" />
+            <div className="flex gap-4 mb-7">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: "rgba(217,241,117,0.13)", color: "#D9F175" }}
+              >
+                <Clock size={18} />
               </div>
               <div>
-                <div className="text-[12px] text-text-muted uppercase tracking-wider font-semibold mb-1">
-                  {t("address")}
+                <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50 mb-1.5">
+                  {tCommon("hours")}
                 </div>
-                <div className="text-[15px] text-text-primary leading-relaxed">
-                  {pharmacy.address_en}
+                <div className="text-[14px] font-semibold text-white">
+                  {t("seeToday")}
                 </div>
               </div>
-            </CardTilt>
-          )}
-        </div>
+            </div>
 
-        {/* Right: hours + map button */}
-        <div className="space-y-4">
+            <div className="flex flex-wrap gap-3">
+              {pharmacy.phone && (
+                <a
+                  href={`tel:${pharmacy.phone}`}
+                  className="inline-flex items-center gap-2 h-12 px-5 rounded-xl bg-lime-300 text-green-900 font-bold text-[14px] shadow-[0_6px_0_#A8D91E] hover:-translate-y-0.5 hover:shadow-[0_8px_0_#A8D91E] active:translate-y-1 active:shadow-[0_2px_0_#A8D91E] transition-all"
+                >
+                  <Phone size={16} />
+                  {t("callStore")}
+                </a>
+              )}
+              {pharmacy.map_link && (
+                <a
+                  href={pharmacy.map_link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 h-12 px-5 rounded-xl bg-white/5 text-white border border-white/25 font-semibold text-[14px] hover:bg-white/10 transition-colors"
+                >
+                  <Navigation size={16} />
+                  {t("getDirections")}
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Right: Opening hours */}
           {pharmacy.hours && pharmacy.hours.length > 0 && (
-            <CardTilt className="card !p-7">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-lime-300/30 flex items-center justify-center">
-                  <Clock size={20} className="text-green-700" />
-                </div>
-                <h2 className="text-[18px] font-bold text-text-primary">{t("hours")}</h2>
-              </div>
-              <div className="space-y-2">
-                {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, idx) => {
-                  const weekday = idx === 6 ? 0 : idx + 1;
-                  const h = pharmacy.hours?.find((x: any) => x.weekday === weekday);
-                  return (
-                    <div key={day} className="flex items-center justify-between py-2 border-b border-border last:border-b-0 text-[14px]">
-                      <span className="text-text-secondary font-medium">{day}</span>
-                      <span className="text-text-primary font-semibold">
-                        {h && !h.is_closed && h.open && h.close ? (
-                          `${formatTime(h.open, locale as "en" | "hi")} – ${formatTime(h.close, locale as "en" | "hi")}`
-                        ) : (
-                          "—"
-                        )}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </CardTilt>
-          )}
-
-          {pharmacy.map_link && (
-            <a
-              href={pharmacy.map_link}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary w-full justify-center"
+            <div
+              className="rounded-2xl p-6 md:p-7 backdrop-blur-md"
+              style={{
+                background: "rgba(255,255,255,0.06)",
+                border: "1px solid rgba(255,255,255,0.12)",
+              }}
             >
-              <Navigation size={18} />
-              {t("getDirections")}
-            </a>
+              <h3 className="text-[20px] font-bold text-white mb-6">
+                {t("hours")}
+              </h3>
+              <HoursList hours={pharmacy.hours} locale={locale as "en" | "hi"} variant="dark" />
+            </div>
           )}
         </div>
       </div>

@@ -18,7 +18,9 @@ type Medicine = {
   strength: string | null;
   form: string;
   manufacturer: string | null;
+  category_id: string | null;
   category_name_en: string | null;
+  category_name_hi: string | null;
   status: "available" | "limited" | "not_available";
   mrp: number | null;
   show_mrp: boolean;
@@ -71,22 +73,38 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
   const pathname = usePathname();
 
   const initialQuery = searchParams.get("q") ?? "";
+  const initialCategory = searchParams.get("category") ?? "all";
   const initialPage = parseInt(searchParams.get("page") ?? "1", 10) || 1;
 
   const [search, setSearch] = useState(initialQuery);
   const [filter, setFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState(initialCategory);
   const [page, setPage] = useState(initialPage);
 
   useEffect(() => {
     setSearch(initialQuery);
-  }, [initialQuery]);
-
-  useEffect(() => {
+    setCategoryFilter(initialCategory);
     setPage(initialPage);
-  }, [initialPage]);
+  }, [initialQuery, initialCategory, initialPage]);
 
-  // Update URL when search/filter/page changes
-  function updateUrl(next: { q?: string; page?: number }) {
+  // Unique categories from medicines
+  const categories = useMemo(() => {
+    const map = new Map<string, { id: string; name_en: string; count: number }>();
+    for (const m of medicines) {
+      if (!m.category_id || !m.category_name_en) continue;
+      if (!map.has(m.category_id)) {
+        map.set(m.category_id, {
+          id: m.category_id,
+          name_en: m.category_name_en,
+          count: 0,
+        });
+      }
+      map.get(m.category_id)!.count++;
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  }, [medicines]);
+
+  function updateUrl(next: { q?: string; page?: number; category?: string }) {
     const params = new URLSearchParams(searchParams.toString());
     if (next.q !== undefined) {
       if (next.q) params.set("q", next.q);
@@ -95,6 +113,10 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
     if (next.page !== undefined) {
       if (next.page > 1) params.set("page", String(next.page));
       else params.delete("page");
+    }
+    if (next.category !== undefined) {
+      if (next.category && next.category !== "all") params.set("category", next.category);
+      else params.delete("category");
     }
     const qs = params.toString();
     router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
@@ -108,16 +130,18 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
         (filter === "available" && m.status === "available") ||
         (filter === "limited" && m.status === "limited") ||
         (filter === "not_available" && m.status === "not_available");
+      const categoryMatch =
+        categoryFilter === "all" || m.category_id === categoryFilter;
       const searchMatch =
         !q ||
-        [m.brand_name, m.generic_name, m.manufacturer]
+        [m.brand_name, m.generic_name, m.manufacturer, m.category_name_en]
           .filter(Boolean)
           .join(" ")
           .toLowerCase()
           .includes(q);
-      return statusMatch && searchMatch;
+      return statusMatch && categoryMatch && searchMatch;
     });
-  }, [medicines, search, filter]);
+  }, [medicines, search, filter, categoryFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -127,7 +151,6 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
     if (n < 1 || n > totalPages) return;
     setPage(n);
     updateUrl({ page: n });
-    // scroll to top of list
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -139,19 +162,61 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
     updateUrl({ q: value, page: 1 });
   }
 
+  function onCategoryChange(value: string) {
+    setCategoryFilter(value);
+    setPage(1);
+    updateUrl({ category: value, page: 1 });
+  }
+
   return (
     <>
-      <div className="relative mb-6">
-        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder={t("searchPlaceholder")}
-          className="w-full h-14 pl-12 pr-4 rounded-xl border border-border-input text-[15px] bg-white focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2"
-        />
-      </div>
+      {/* Notice + Search — desktop: one row (notice left, search right); mobile: stacked */}
+<div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-6 mb-6">
+  {/* Notice */}
+  <div className="flex-1 min-w-0">
+    <p className="notice !mb-0">{t("notice")}</p>
+  </div>
 
+  {/* Search — desktop: right end, fixed width; mobile: full width */}
+  <div className="relative w-full lg:w-[380px] lg:shrink-0">
+    <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
+    <input
+      type="search"
+      value={search}
+      onChange={(e) => onSearchChange(e.target.value)}
+      placeholder={t("searchPlaceholder")}
+      className="w-full h-14 pl-12 pr-4 rounded-xl border border-border-input text-[15px] bg-white focus:outline-none focus:border-green-700 focus:border-2 transition-colors"
+    />
+  </div>
+</div>
+
+      {/* Category filter chips */}
+      {categories.length > 0 && (
+        <div className="mb-4">
+          <div className="text-[12px] font-bold uppercase tracking-[0.1em] text-text-muted mb-2">
+            {t("filterByCategory")}
+          </div>
+          <div className="chips">
+            <button
+              onClick={() => onCategoryChange("all")}
+              className={`chip ${categoryFilter === "all" ? "active" : ""}`}
+            >
+              {t("chips.all")}
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => onCategoryChange(cat.id)}
+                className={`chip ${categoryFilter === cat.id ? "active" : ""}`}
+              >
+                {cat.name_en} ({cat.count})
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Status chips */}
       <div className="chips">
         {[
           { key: "all", label: t("chips.all") },
@@ -220,7 +285,6 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
             })}
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex flex-wrap items-center justify-center gap-2 mt-10">
               <button
@@ -268,7 +332,6 @@ export function MedicinesClient({ medicines }: { medicines: Medicine[] }) {
   );
 }
 
-// Page number helper: shows 1, ..., current-1, current, current+1, ..., last
 function getPageNumbers(current: number, total: number): (number | "...")[] {
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
